@@ -7,8 +7,8 @@ class JobRequest(BaseModel):
 
 
 class JobMatchResponse(BaseModel):
-    job_title: str
+    job_title: str = Field(min_length=3)
     match_score: float = Field(ge=0, le=100)
-    matched_skills: list[str]
-    missing_skills: list[str]
+    matched_skills: list[str] = Field(min_length=0)
+    missing_skills: list[str] = Field(min_length=0)
 
