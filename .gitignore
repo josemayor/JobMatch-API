@@ -1,6 +1,17 @@
+# Virtual environment
 .venv/
+
+# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Testing and linting
 .pytest_cache/
 .ruff_cache/
-*.pyc
-comandos-utiles.txt
+.mypy_cache/
+
+# Environment variables
+.env
