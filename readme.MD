@@ -15,7 +15,7 @@ The goal is to demonstrate the core features of these frameworks without introdu
 
 ## Tech Stack
 
-- **Python 3.11+**
+- **Python 3.12+**
 - **FastAPI**
 - **Pydantic v2**
 - **Uvicorn**
@@ -33,7 +33,7 @@ source .venv/bin/activate
 Install dependencies:
 
 ```bash
-python -m pip install -e . --group dev
+uv sync
 ```
 
 Start the API:
