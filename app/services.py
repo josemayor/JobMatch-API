@@ -1,11 +1,8 @@
 def calculate_match(
-        required_skills: list[str],
-        candidate_skills: list[str]
+    required_skills: list[str], candidate_skills: list[str]
 ) -> tuple[float, list[str], list[str]]:
 
-    candidate_set = {
-        skill.strip().lower() for skill in candidate_skills
-    }
+    candidate_set = {skill.strip().lower() for skill in candidate_skills}
 
     matched = []
     missing = []

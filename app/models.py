@@ -11,4 +11,3 @@ class JobMatchResponse(BaseModel):
     match_score: float = Field(ge=0, le=100)
     matched_skills: list[str] = Field(min_length=0)
     missing_skills: list[str] = Field(min_length=0)
-

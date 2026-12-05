@@ -22,14 +22,12 @@ CANDIDATE_SKILLS = ["Python", "FastAPI", "Pydantic", "PostgreSQL", "LangGraph"]
 def analyze_jobs(job_request: JobRequest) -> JobMatchResponse:
 
     score, matched, missing = calculate_match(
-        required_skills=job_request.required_skills,
-        candidate_skills=CANDIDATE_SKILLS
+        required_skills=job_request.required_skills, candidate_skills=CANDIDATE_SKILLS
     )
 
     return JobMatchResponse(
         job_title=job_request.job_title,
         match_score=score,
         matched_skills=matched,
-        missing_skills=missing
+        missing_skills=missing,
     )
-

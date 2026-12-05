@@ -19,7 +19,7 @@ The goal is to demonstrate the core features of these frameworks without introdu
 - **FastAPI**
 - **Pydantic v2**
 - **Uvicorn**
-- **pytest** (testing)
+- **pytest**, **mypy**, and **ruff**
 
 ## Getting Started
 
