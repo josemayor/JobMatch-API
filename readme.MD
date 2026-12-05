@@ -53,7 +53,7 @@ Open the interactive API documentation:
 ```json
 {
   "job_title": "AI Engineer",
-  "required_skills": ["Python", "FastAPI", "Docker"]
+  "required_skills": ["Python", "FastAPI", "Docker", "Azure"]
 }
 ```
 

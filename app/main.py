@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.models import JobMatchResponse, JobRequest
+from app.services import calculate_match
 
 app = FastAPI(
     title="JobMatch API",
@@ -14,16 +15,21 @@ def read_root():
     return {"message": "Welcome to JobMatch API!"}
 
 
+CANDIDATE_SKILLS = ["Python", "FastAPI", "Pydantic", "PostgreSQL", "LangGraph"]
+
+
 @app.post("/analyze")
 def analyze_jobs(job_request: JobRequest) -> JobMatchResponse:
 
-    myJobMatchResponse = JobMatchResponse(
-        job_title=job_request.job_title,
-        match_score=0.0,
-        matched_skills=[],
-        missing_skills=[]
+    score, matched, missing = calculate_match(
+        required_skills=job_request.required_skills,
+        candidate_skills=CANDIDATE_SKILLS
     )
 
-    return myJobMatchResponse
-
+    return JobMatchResponse(
+        job_title=job_request.job_title,
+        match_score=score,
+        matched_skills=matched,
+        missing_skills=missing
+    )
 
